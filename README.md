@@ -1,60 +1,33 @@
 <div align="center">
-<img src="./avatar.svg" width="190" alt="Anshika" />
+<img src="./anshika-readme-anime.gif" width="100%" alt="Anshika, reading with her laptop" />
 
-# The ANSHIKA Times
+# Hi, I'm Anshika Rai
 
-<sub>VOL. 2026 · No. 1,946 · github.com/anshika1179</sub>
+**Full-stack developer from India.** I build web apps end to end, from the React screens to the API and the database.
 
-<sub><b>FULL-STACK DEVELOPER</b> · ALL THE CODE THAT'S FIT TO SHIP</sub>
+<a href="https://linkedin.com/in/anshika-rai-2ba76631a"><img src="https://img.shields.io/badge/LinkedIn-0b1f3a?style=for-the-badge&logo=linkedin&logoColor=5fa8ff" /></a>
+<a href="https://leetcode.com/anshika1179"><img src="https://img.shields.io/badge/LeetCode-0b1f3a?style=for-the-badge&logo=leetcode&logoColor=ffa116" /></a>
+<a href="https://codeforces.com/profile/anshika1179"><img src="https://img.shields.io/badge/Codeforces-0b1f3a?style=for-the-badge&logo=codeforces&logoColor=5fa8ff" /></a>
+<a href="https://www.geeksforgeeks.org/user/anshikarzdkc/"><img src="https://img.shields.io/badge/GeeksforGeeks-0b1f3a?style=for-the-badge&logo=geeksforgeeks&logoColor=2f8d46" /></a>
+<a href="mailto:anshikarai0404@gmail.com"><img src="https://img.shields.io/badge/Email-0b1f3a?style=for-the-badge&logo=gmail&logoColor=ea4335" /></a>
 </div>
 
 ---
 
-**21 public repositories · 1,946 contributions in the last year · 45-day longest streak · 17 followers**
+### What I work with
 
-<table>
-<tr>
-<td width="55%" valign="top">
+`React` `JavaScript` `Node.js` `Express` `MongoDB` `Java` `Spring Boot` `Python` `FastAPI` `PostgreSQL` `Oracle SQL`
 
-### Top stories
+### Top projects
 
-**<a href="https://github.com/anshika1179/UniIssueHub">UniIssueHub</a>**<br/>
-<sub>AI-assisted campus complaint platform for students, wardens and technicians. MERN, real-time notifications, analytics.</sub><br/><br/>
+**<a href="https://github.com/anshika1179/GatherPoint">GatherPoint</a>** — restaurant POS and management system, built as team lead. Live POS with offline selling and background sync, kitchen display screen, table management, online bookings and analytics. `React` `Spring Boot` `PostgreSQL`
 
-**<a href="https://github.com/anshika1179/ShiftSafe-DT">ShiftSafe-DT</a>**<br/>
-<sub>Parametric income protection for gig workers: weather-triggered claims, dynamic premiums, zero-touch payouts. Next.js and TypeScript.</sub><br/><br/>
+**<a href="https://github.com/anshika1179/UniIssueHub">UniIssueHub</a>** — campus complaint system. Students file a complaint with a photo, the warden assigns it to a technician, and it is tracked to resolved. Live notifications, automatic category and priority, admin dashboard. `React` `Node.js` `Express` `MongoDB` `Socket.IO`
 
-**<a href="https://github.com/anshika1179/skillXchange">skillXchange</a>**<br/>
-<sub>Peer-to-peer skill exchange for students: teach what you know, learn what you don't, no course fees. MERN.</sub><br/><br/>
+**<a href="https://github.com/anshika1179/odoo_virtual_round_2026">Traveloop</a>** — trip planner with a drag and drop itinerary, weather for your dates, a shared budget split across the group, and a PDF export of the plan. `React` `FastAPI` `Python`
 
-**<a href="https://github.com/anshika1179/Project-Open1">Project O.P.E.N</a>**<br/>
-<sub>Local-first AI chatbot with persistent memory, RAG and multimodal analysis. Next.js and FastAPI.</sub><br/><br/>
+**<a href="https://github.com/anshika1179/scaledown-GenCoder">AI Tutor</a>** — study tutor for CBSE Class 10 History. Answers from the textbook with RAG, then quizzes you. Two-stage context pruning makes answers about 90% cheaper and 10x faster. `Python` `Streamlit` `RAG`
 
-**<a href="https://github.com/anshika1179/Learning-Path-Recommender">Learning-Path-Recommender</a>**<br/>
-<sub>Multi-agent system that turns a learner's skills, goals and time into a personalised roadmap.</sub>
+### Open source
 
-</td>
-<td width="45%" valign="top">
-
-### In this issue
-
-<img src="https://img.shields.io/badge/React-0b1f3a?style=flat-square&logo=react&logoColor=61dafb" /> <img src="https://img.shields.io/badge/Node-0b1f3a?style=flat-square&logo=node.js&logoColor=6cc24a" /> <img src="https://img.shields.io/badge/MongoDB-0b1f3a?style=flat-square&logo=mongodb&logoColor=47a248" /><br/>
-<img src="https://img.shields.io/badge/Java-0b1f3a?style=flat-square&logo=openjdk&logoColor=ffffff" /> <img src="https://img.shields.io/badge/Python-0b1f3a?style=flat-square&logo=python&logoColor=ffd43b" /> <img src="https://img.shields.io/badge/Oracle_SQL-0b1f3a?style=flat-square&logo=oracle&logoColor=f80000" />
-
-<br/>
-
-**On the desk now:** DSA in Java, system design<br/>
-**Open source:** GSSoC'26 Top 50 (Rank 7), Mesa, Kiwix, Checkstyle<br/>
-**Wire:** <a href="https://linkedin.com/in/anshika-rai-2ba76631a">LinkedIn</a> · <a href="https://leetcode.com/anshika1179">LeetCode</a> · <a href="https://www.geeksforgeeks.org/user/anshikarzdkc/">GeeksforGeeks</a> · <a href="https://codeforces.com/profile/anshika1179">Codeforces</a>
-
-</td>
-</tr>
-</table>
-
----
-
-<div align="center">
-<sub>Correspondence: anshikarai0404@gmail.com · B.Tech CSE, Parul Institute of Engineering and Technology, 2024–2028</sub>
-</div>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1e6fd9,100:071b33&height=90&section=footer" width="100%" />
+**GSSoC'26 — Rank 7, Top 10 contributors.** I also contribute to open source Java and JavaScript projects, one small focused PR at a time.
