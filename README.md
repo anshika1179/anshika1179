@@ -31,3 +31,7 @@
 ### Open source
 
 **GSSoC'26 — Rank 7, Top 10 contributors.** I also contribute to open source Java and JavaScript projects, one small focused PR at a time.
+
+<div align="center">
+<img src="./contribution-blue.svg" width="100%" alt="Contribution graph" />
+</div>
