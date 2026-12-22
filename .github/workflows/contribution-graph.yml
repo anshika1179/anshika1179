@@ -1,0 +1,184 @@
+name: Update contribution graph
+
+on:
+  schedule:
+    - cron: "30 20 * * *"
+  push:
+    branches: [main]
+    paths-ignore:
+      - contribution-blue.svg
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Regenerate contribution-blue.svg
+        run: |
+          python - <<'PYCODE'
+          #!/usr/bin/env python3
+          """Regenerate contribution-blue.svg from the public GitHub contribution calendar."""
+          import html
+          import json
+          import random
+          import re
+          import sys
+          import urllib.request
+
+          USER = "anshika1179"
+          OUT = "contribution-blue.svg"
+          URL = f"https://github.com/users/{USER}/contributions"
+
+          COL = ["#12294a", "#1f5596", "#357fd1", "#63a8f5", "#b6dcff"]
+          CELL, GAP, X0, Y0 = 12, 3, 44, 104
+
+
+          def fetch():
+              req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0 (contrib-graph-bot)"})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return r.read().decode("utf-8", "replace")
+
+
+          def parse(page):
+              counts = {}
+              for m in re.finditer(r'<tool-tip[^>]*for="contribution-day-component-(\d+)-(\d+)"[^>]*>(.*?)</tool-tip>', page, re.S):
+                  txt = html.unescape(re.sub("<[^>]+>", "", m.group(3))).strip()
+                  n = re.match(r"^([\d,]+)\s+contribution", txt)
+                  counts[(int(m.group(1)), int(m.group(2)))] = int(n.group(1).replace(",", "")) if n else 0
+              cells = []
+              for tag in re.findall(r"<td\b[^>]*>", page):
+                  m = re.search(r'id="contribution-day-component-(\d+)-(\d+)"', tag)
+                  if not m:
+                      continue
+                  d = re.search(r'data-date="([\d-]+)"', tag)
+                  lv = re.search(r'data-level="(\d)"', tag)
+                  if not (d and lv):
+                      continue
+                  dow, week = int(m.group(1)), int(m.group(2))
+                  cells.append((week, dow, d.group(1), int(lv.group(1)), counts.get((dow, week), 0)))
+              return sorted(cells)
+
+
+          def streaks(cells):
+              days = sorted((c[2], c[4]) for c in cells)
+              longest = cur = 0
+              for _, n in days:
+                  cur = cur + 1 if n > 0 else 0
+                  longest = max(longest, cur)
+              current = 0
+              for _, n in reversed(days):
+                  if n > 0:
+                      current += 1
+                  else:
+                      break
+              return longest, current
+
+
+          def build(cells):
+              total = sum(c[4] for c in cells)
+              longest, current = streaks(cells)
+              maxw = max(c[0] for c in cells)
+              maxd = max(c[1] for c in cells)
+              W, H = 880, 262
+              GW = (maxw + 1) * (CELL + GAP) - GAP
+              GH = (maxd + 1) * (CELL + GAP) - GAP
+              BOT = Y0 + GH
+              random.seed(11)
+              p = []
+              p.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="GitHub contribution graph: {total:,} contributions in the last year">')
+              p.append('''<defs>
+          <linearGradient id="cardbg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0b1f3a"/><stop offset="0.6" stop-color="#0a1a31"/><stop offset="1" stop-color="#0e2a4f"/>
+          </linearGradient>
+          <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#bfe0ff" stop-opacity="0"/>
+            <stop offset="0.5" stop-color="#dcefff" stop-opacity="0.10"/>
+            <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="corner" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#2f74c9" stop-opacity="0.30"/>
+            <stop offset="1" stop-color="#2f74c9" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="gridclip"><rect x="''' + f'{X0}" y="{Y0}" width="{GW}" height="{GH}" rx="4"/></clipPath>')
+              p.append('''<style>
+          text{font-family:-apple-system,'Segoe UI',Roboto,Ubuntu,Helvetica,Arial,sans-serif}
+          .cell{opacity:0;animation:reveal .55s ease-out forwards}
+          @keyframes reveal{0%{opacity:0}100%{opacity:1}}
+          .sweep{animation:sweep 7s cubic-bezier(.42,0,.58,1) infinite}
+          @keyframes sweep{0%{transform:translateX(-320px)}58%,100%{transform:translateX(1080px)}}
+          .tw{animation:tw 3.6s ease-in-out infinite;transform-origin:center}
+          @keyframes tw{0%,100%{opacity:.12;transform:scale(.55)}45%{opacity:1;transform:scale(1.15)}}
+          @media (prefers-reduced-motion: reduce){.cell{animation:none;opacity:1}.sweep,.tw{animation:none}.tw{opacity:.55}}
+          </style>''')
+              p.append('</defs>')
+              p.append(f'<rect width="{W}" height="{H}" rx="16" fill="url(#cardbg)"/>')
+              p.append(f'<ellipse cx="{W-90}" cy="30" rx="260" ry="150" fill="url(#corner)"/>')
+              p.append(f'<rect x="0.6" y="0.6" width="{W-1.2}" height="{H-1.2}" rx="16" fill="none" stroke="#1d3f6b" stroke-width="1.2"/>')
+              p.append('<text x="44" y="40" font-size="12.5" letter-spacing="3.4" fill="#6f93c4" font-weight="600">CONTRIBUTION ACTIVITY</text>')
+              p.append(f'<text x="44" y="82" font-size="27" font-weight="700" fill="#b6dcff">{total:,}<tspan font-size="13.5" font-weight="500" fill="#7fa3d0"> contributions in the last year</tspan></text>')
+              p.append(f'<text x="{W-44}" y="40" text-anchor="end" font-size="12.5" fill="#6f93c4">Longest streak <tspan fill="#8ec5ff" font-weight="700">{longest} days</tspan><tspan fill="#3f5f8c">  \u00b7  </tspan>Current <tspan fill="#8ec5ff" font-weight="700">{current}</tspan></text>')
+              for i, (sx, sy) in enumerate([(700, 68), (736, 88), (772, 64), (806, 86), (672, 84)]):
+                  p.append(f'<path class="tw" style="animation-delay:{round(0.3+i*0.62,2)}s" d="M{sx} {sy-5.5} L{sx+1.5} {sy-1.5} L{sx+5.5} {sy} L{sx+1.5} {sy+1.5} L{sx} {sy+5.5} L{sx-1.5} {sy+1.5} L{sx-5.5} {sy} L{sx-1.5} {sy-1.5} Z" fill="#cfe6ff"/>')
+              body = []
+              for week, dow, date, lvl, cnt in cells:
+                  x = X0 + week * (CELL + GAP)
+                  y = Y0 + dow * (CELL + GAP)
+                  f = ' filter="url(#glow)"' if lvl == 4 else ''
+                  body.append(f'<rect class="cell" x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2.8" fill="{COL[lvl]}"{f} style="animation-delay:{round(week*0.013+dow*0.005,2)}s"><title>{date}: {cnt}</title></rect>')
+              p.append('<g>' + ''.join(body) + '</g>')
+              p.append('<filter id="glow" x="-90%" y="-90%" width="280%" height="280%"><feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#9ecfff" flood-opacity="0.9"/></filter>')
+              p.append(f'<g clip-path="url(#gridclip)"><rect class="sweep" x="-300" y="{Y0-24}" width="300" height="{GH+48}" fill="url(#sweep)" transform="skewX(-16)"/></g>')
+              lx = W - 44 - 5 * 15 + 3 - 46
+              p.append(f'<text x="{lx-10}" y="{BOT+26}" text-anchor="end" font-size="11" fill="#5c7fae">Less</text>')
+              for i in range(5):
+                  p.append(f'<rect x="{lx+i*15}" y="{BOT+17}" width="11" height="11" rx="2.5" fill="{COL[i]}"/>')
+              p.append(f'<text x="{lx+5*15-3+8}" y="{BOT+26}" font-size="11" fill="#5c7fae">More</text>')
+              p.append(f'<text x="44" y="{BOT+26}" font-size="11" fill="#5c7fae">github.com/{USER}</text>')
+              p.append('</svg>')
+              return "\n".join(p)
+
+
+          def main():
+              cells = parse(fetch())
+              if len(cells) < 300:
+                  print(f"parse looks wrong ({len(cells)} cells), leaving file untouched", file=sys.stderr)
+                  return 1
+              svg = build(cells)
+              try:
+                  old = open(OUT, encoding="utf-8").read()
+              except OSError:
+                  old = ""
+              if old != svg:
+                  open(OUT, "w", encoding="utf-8").write(svg)
+                  print("updated", OUT, len(svg), "bytes")
+              else:
+                  print("no change")
+              return 0
+
+
+          if __name__ == "__main__":
+              sys.exit(main())
+          PYCODE
+
+      - name: Commit the new graph if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- contribution-blue.svg; then
+            echo "no change"
+          else
+            git add contribution-blue.svg
+            git commit -m "Update contribution graph"
+            git push
+          fi
