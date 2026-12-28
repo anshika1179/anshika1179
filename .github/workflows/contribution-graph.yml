@@ -77,7 +77,12 @@ jobs:
                   cur = cur + 1 if n > 0 else 0
                   longest = max(longest, cur)
               current = 0
-              for _, n in reversed(days):
+              tail = list(reversed(days))
+              # Today is still in progress, so a zero today must not break the streak.
+              # Only a full zero day ends it.
+              if tail and tail[0][1] == 0:
+                  tail = tail[1:]
+              for _, n in tail:
                   if n > 0:
                       current += 1
                   else:
